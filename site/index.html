@@ -256,7 +256,7 @@ window.addEventListener('hashchange',route);
     const data=await (await fetch('products.json',{cache:'no-store'})).json();
     GROUPS=data.groups;ITEMS=data.items.map(p=>({...p,_s:norm(p.t+' '+p.s+' '+p.c)}));
     chips();render();route();
-    $('#foot').textContent=`${ITEMS.length} productos · Precios y stock según nuestras publicaciones en Mercado Libre al ${fmtDate(data.updated)}. Consulta tallas y colores en el mesón.`;
+    $('#foot').textContent=`${ITEMS.length} productos · Precios y stock de nuestras publicaciones en Mercado Libre · Actualizado: ${fmtDate(data.updated)} · Consulta tallas y colores en el mesón`;
     try{const th=await fetch('thumbs.json');if(th.ok){TH=await th.json();render()}}catch(_){}
   }catch(e){$('#count').textContent='No pudimos cargar el catálogo. Recarga la página.'}
 })();
