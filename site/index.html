@@ -228,7 +228,7 @@ function ticket(p){
    <div class="lrow" style="background:#fff;padding:10px"><img class="tph" src="${esc(p.i[0]?ML(p.i[0],'L'):img(p))}" data-fb="${esc(TH[p.id]||'')}" alt="${esc(p.t)}"></div>
    <div class="lrow"><div class="lk">Producto</div><div style="font-weight:750;font-size:19px;line-height:1.25" id="ptitle">${esc(p.t)}</div></div>
    <div class="lrow" style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><div><div class="lk">Precio</div><div class="big" style="font-size:36px">${clp(p.p)}</div></div>
-    <div style="text-align:right"><div class="lk">N° publicación Mercado Libre</div><div style="font-weight:800;font-size:17px;letter-spacing:.02em">${esc(p.id)}</div></div></div></div>
+    <div style="text-align:right">${p.k?`<div class="lk">SKU</div><div style="font-weight:900;font-size:24px;letter-spacing:.02em">${esc(p.k)}</div>`:''}<div class="lk" style="margin-top:4px">N° publicación Mercado Libre</div><div style="font-weight:700;font-size:15px;letter-spacing:.02em">${esc(p.id)}</div></div></div></div>
    <p class="note" style="text-align:center;margin-top:14px">Acércate al mesón y muestra esta pantalla. Te lo entregamos al momento.</p>
    <button class="back" id="backDet">Volver al producto</button></div>`;
   $('#close').addEventListener('click',close);$('#backDet').addEventListener('click',()=>detail(p));
@@ -251,7 +251,7 @@ window.addEventListener('hashchange',route);
 (async()=>{
   try{
     const data=await (await fetch('products.json',{cache:'no-store'})).json();
-    GROUPS=data.groups;ITEMS=data.items.map(p=>({...p,_s:norm(p.t+' '+p.s+' '+p.id)}));
+    GROUPS=data.groups;ITEMS=data.items.map(p=>({...p,_s:norm(p.t+' '+p.s+' '+p.id+' '+(p.k||''))}));
     chips();render();route();
     $('#foot').textContent=`${ITEMS.length} productos · Precios y stock de nuestras publicaciones en Mercado Libre · Actualizado: ${fmtDate(data.updated)} · Consulta tallas y colores en el mesón`;
     try{const th=await fetch('thumbs.json');if(th.ok){TH=await th.json();render()}}catch(_){}

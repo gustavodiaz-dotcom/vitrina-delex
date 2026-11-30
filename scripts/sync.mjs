@@ -129,7 +129,7 @@ async function main() {
   console.log(`Publicaciones activas: ${ids.length}`);
 
   // 2) detalle en grupos de 20
-  const ATTRS = "id,title,price,original_price,available_quantity,pictures,permalink,category_id,shipping,status,attributes,last_updated";
+  const ATTRS = "id,title,price,original_price,available_quantity,pictures,permalink,category_id,shipping,status,attributes,last_updated,seller_custom_field";
   const items = [];
   const chunks = [];
   for (let i = 0; i < ids.length; i += 20) chunks.push(ids.slice(i, i + 20));
@@ -175,6 +175,7 @@ async function main() {
       i: (it.pictures || []).map((p) => p.id).filter(Boolean).slice(0, 6),
       q: it.available_quantity, e: it.shipping && it.shipping.free_shipping ? 1 : 0,
       u: it.permalink || `https://articulo.mercadolibre.cl/MLC-${digits}`,
+      k: ((it.attributes || []).find((a) => a.id === "SELLER_SKU") || {}).value_name || it.seller_custom_field || "",
     };
   });
   for (const p of out) used.set(p.c, (used.get(p.c) || 0) + 1);
