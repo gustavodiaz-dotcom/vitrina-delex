@@ -1,8 +1,9 @@
 name: Sincronizar vitrina con Mercado Libre
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
+  # Sincronización por API: se activa cuando Mercado Libre habilite la aplicación (ver README).
+  # schedule:
+  #   - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       code:
@@ -33,7 +34,7 @@ jobs:
         with:
           node-version: "22"
       - name: Leer Mercado Libre y generar catálogo
-        if: github.event_name != 'push'
+        if: github.event_name == 'workflow_dispatch'
         env:
           ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
