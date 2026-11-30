@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrina Delex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tienda con stock importado, soleada y directa; se usa parado frente a la vitrina.
+   IDEA: el viaje del paquete — de la tienda en EE.UU. o Europa a la bodega y al mesón.
+   PICTURE: banner fotográfico de Delex (clienta con notebook y caja); debajo, franja azul con tiendas y botón al catálogo.
+   COLOUR and TYPE: celeste Delex #0098da dominante, azul #005386 de apoyo, coral Miami #ff6f7d de acento; Archivo ancho + Yellowtail.
+   LAYOUT: barra fija con logo y buscador, portada a todo el ancho, categorías, grilla 2→5 columnas, ficha en hoja inferior. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3faff,#06192a);--ink:light-dark(#06263f,#eaf6ff);--sub:light-dark(#4d6578,#9db7cc);
+ --line:light-dark(#d6eaf7,#173650);--card:light-dark(#ffffff,#0b2338);--soft:light-dark(#e6f4fd,#0f2d47);
+ --red:#ff5b6e;--redink:light-dark(#005386,#7fd3ff);--sky:#0098da;--navy:#005386;--coral:#ff6f7d;--ok:light-dark(#0f7a3d,#4ade80);--ml:#ffe600;--mlink:#2d3277}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Archivo",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:12px max(4vw,14px);max-width:1320px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;line-height:1;flex:none;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand span{display:flex;flex-direction:column}
+.brand b{font-weight:850;font-stretch:118%;font-size:20px;color:var(--navy)}
+:root[data-theme=dark] .brand b{color:#7fd3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand b{color:#7fd3ff}}
+.brand small{font-size:12px;color:var(--sub);margin-top:3px}
+@media(max-width:420px){.brand span{display:none}}
+.search{flex:1;position:relative}
+.search input{width:100%;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);padding:0 14px 0 42px;font-size:16px}
+.search input:focus{outline:none;border-color:var(--ink);background:var(--bg)}
+.search svg{position:absolute;left:13px;top:13px;width:20px;height:20px;stroke:var(--sub)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 max(4vw,14px) 12px;max-width:1320px;margin:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}
+.chip i{font-style:normal;color:var(--sub);font-weight:500;margin-left:6px}
+.chip[aria-pressed=true]{background:var(--sky);color:#fff;border-color:var(--sky)}
+.chip[aria-pressed=true] i{color:inherit;opacity:.7}
+.chip:focus-visible,.card:focus-visible,.btn:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:#f5f4f5}
+.ban{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:left center}
+.mtitle{display:none}
+.strip{background:#233b5c;color:#fff}
+.sin{max-width:1320px;margin:auto;padding:16px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.stores{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.stores small{font-size:14px;font-weight:600;opacity:.9}
+.flags{display:flex;flex-wrap:wrap;gap:8px}
+.flags span{background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.35);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:#0098da;color:#fff;font-weight:800;text-decoration:none}
+.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:700px){
+ .ban{aspect-ratio:4/3;object-position:100% center;max-height:none}
+ .mtitle{display:block;margin:0;padding:18px max(4vw,16px) 16px;background:#f5f4f5;color:#233b5c;font-weight:500;font-size:clamp(26px,7.4vw,34px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+ .mtitle b{font-weight:900;display:block}
+ .stores{display:grid}.go{width:100%;justify-content:center}}
+html{scroll-behavior:smooth}#catalogo,#top{scroll-margin-top:120px}
+main{max-width:1320px;margin:auto;padding:18px max(4vw,14px) 40px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin-bottom:16px}
+h1{margin:0;font-weight:850;font-stretch:115%;font-size:clamp(26px,4.4vw,44px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+.count{color:var(--sub);font-size:14px;margin-top:6px}
+.sort{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.sort select{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:14px}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;transition:transform .15s ease,box-shadow .15s ease}
+@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgb(0 0 0/.35)}}
+.ph{position:relative;aspect-ratio:1;background:#fff;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:contain;padding:8px}
+.tag{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--red);color:#fff}
+.tag.low{background:var(--navy)}
+.info{padding:10px 12px 13px;display:flex;flex-direction:column;gap:4px;flex:1}
+.old{font-size:13px;color:var(--sub);text-decoration:line-through;white-space:nowrap}
+.price{font-weight:800;font-stretch:110%;font-size:21px;white-space:nowrap;line-height:1.1}
+.off{color:var(--ok);font-size:14px;font-weight:700;margin-left:6px;font-stretch:100%}
+.name{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.code{margin-top:auto;padding-top:6px;font-size:12px;color:var(--sub)}
+.more{display:block;margin:26px auto 0;height:48px;padding:0 26px;border-radius:12px;border:1.5px solid var(--ink);background:none;font-weight:700;cursor:pointer}
+.empty{padding:60px 10px;text-align:center;color:var(--sub)}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:22px max(4vw,14px);text-align:center}
+/* ficha */
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.5);z-index:40;display:none}
+.sheet{position:fixed;z-index:41;left:50%;bottom:0;transform:translate(-50%,105%);width:min(980px,100%);max-height:92dvh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgb(0 0 0/.25)}
+.open .scrim{display:block}.open .sheet{transform:translate(-50%,0)}
+.x{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px 10px 0;z-index:2;pointer-events:none}
+.x button{pointer-events:auto;width:44px;height:44px;border-radius:99px;border:0;background:var(--soft);font-size:22px;cursor:pointer}
+.det{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;padding:0 26px 28px}
+@media(max-width:720px){.det{grid-template-columns:minmax(0,1fr);padding:0 16px 24px;gap:14px}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;background:#fff;aspect-ratio:1;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;padding:14px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:8px;height:8px;border-radius:9px;background:var(--line)}
+.dots button[aria-current=true]::after{background:var(--ink)}
+.det h2{margin:4px 0 10px;font-size:clamp(20px,2.6vw,26px);line-height:1.2;font-weight:750}
+.crumb{font-size:13px;color:var(--sub)}
+.big{font-weight:850;font-stretch:115%;font-size:clamp(32px,5vw,40px);line-height:1}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.facts span{font-size:13px;padding:5px 10px;border-radius:8px;background:var(--soft)}
+.facts .g{color:var(--ok);font-weight:700}
+.acts{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;font-weight:750;font-size:16px;text-decoration:none;border:0;cursor:pointer;padding:0 16px;text-align:center}
+.btn.ml{background:var(--ml);color:var(--mlink)}
+.btn.store{background:var(--sky);color:#fff}
+.note{font-size:13px;color:var(--sub);margin:4px 0 0}
+.desc{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.desc h3{margin:0 0 8px;font-size:16px}
+.desc p{margin:0;font-size:15px;color:var(--sub);white-space:pre-line}
+.desc ul{margin:0;padding-left:18px;font-size:15px;color:var(--sub)}
+/* etiqueta de mesón */
+.label{margin:6px auto 0;max-width:440px;border:2px solid var(--sky);border-radius:12px;overflow:hidden;background:var(--bg)}
+.label header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--sky);color:#fff;font-weight:800;font-stretch:115%}
+.label header small{font-weight:500;font-stretch:100%;font-size:12px;opacity:.8}
+.lrow{padding:12px 14px;border-bottom:2px dashed var(--line)}
+.lrow:last-child{border:0}
+.lk{font-size:12px;color:var(--sub)}
+.lcode{font-weight:900;font-stretch:125%;font-size:clamp(54px,16vw,76px);line-height:1;letter-spacing:.02em;color:var(--redink)}
+.bars{display:block;width:100%;height:56px;margin-top:8px}
+.back{background:none;border:0;color:var(--sub);text-decoration:underline;cursor:pointer;min-height:44px;margin:8px auto 0;display:block;font-size:15px}
+@media(prefers-reduced-motion:reduce){.sheet,.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Delex, volver al inicio"><img src="logo.png" alt="" width="44" height="44"><span><b>Vitrina</b><small>Delex en tienda</small></span></a>
+    <label class="search"><span hidden>Buscar</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="¿Qué viste en la vitrina?" autocomplete="off" enterkeyhint="search">
+    </label>
+  </div>
+  <nav class="cats" id="cats" aria-label="Categorías"></nav>
+</div>
+<section class="hero" id="top">
+  <img class="ban" src="banner.jpg" width="1800" height="600" alt="Lo mejor de Europa y Estados Unidos con entrega inmediata. Mujer comprando en su notebook junto a una caja de despacho.">
+  <h2 class="mtitle">Lo mejor de Europa y Estados Unidos con <b>entrega inmediata.</b></h2>
+  <div class="strip"><div class="sin">
+    <div class="stores"><small>Traemos productos de tiendas como</small><div class="flags"><span>Amazon</span><span>Walmart</span><span>Target</span><span>Best Buy</span><span>eBay</span></div></div>
+    <a class="go" href="#catalogo">Ver catálogo ↓</a>
+  </div></div>
+</section>
+<main id="catalogo">
+  <div class="head">
+    <div><h1 id="title">Todo lo que tenemos en stock</h1><div class="count" id="count">Cargando catálogo…</div></div>
+    <label class="sort">Ordenar <select id="sort">
+      <option value="rel">Destacados</option><option value="asc">Menor precio</option>
+      <option value="desc">Mayor precio</option><option value="off">Ofertas primero</option></select></label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more" hidden>Ver más productos</button>
+</main>
+<footer id="foot">Precios y stock según nuestras publicaciones en Mercado Libre. Consulta tallas y colores en el mesón.</footer>
+<div id="ov"><div class="scrim" id="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ptitle" id="sheet"></div></div>
+<script>
+{
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clp=n=>'$'+Number(n).toLocaleString('es-CL');
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const ML=(id,sz)=>'https://http2.mlstatic.com/D_'+(sz==='L'?'NQ_NP_2X_'+id+'-F':'Q_NP_2X_'+id+'-E')+'.webp';
+let ITEMS=[],GROUPS=[],TH={},cat='all',q='',sort='rel',shown=48,cur=null;
+const img=(p,sz)=>sz!=='L'&&TH[p.id]?TH[p.id]:(p.i[0]?ML(p.i[0],sz):'');
+const fmtDate=s=>{try{return s?new Date(s).toLocaleString('es-CL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'30 de noviembre'}catch(_){return ''}};
+const pct=p=>p.o&&p.o>p.p?Math.round((1-p.p/p.o)*100):0;
+
+function list(){
+  let r=ITEMS;
+  if(cat!=='all')r=r.filter(p=>p.g===cat);
+  if(q){const w=norm(q).split(/\s+/).filter(Boolean);r=r.filter(p=>w.every(x=>p._s.includes(x)))}
+  if(sort==='asc')r=[...r].sort((a,b)=>a.p-b.p);
+  if(sort==='desc')r=[...r].sort((a,b)=>b.p-a.p);
+  if(sort==='off')r=[...r].sort((a,b)=>pct(b)-pct(a));
+  return r;
+}
+function cardHTML(p){
+  const o=pct(p),tag=o?`<span class="tag">-${o}%</span>`:(p.q&&p.q<=3?`<span class="tag low">Quedan ${p.q}</span>`:'');
+  return `<button class="card" data-id="${esc(p.id)}"><div class="ph">${tag}<img loading="lazy" alt="" src="${esc(img(p))}"></div>
+  <div class="info">${o?`<span class="old">${clp(p.o)}</span>`:''}<span class="price">${clp(p.p)}${o?`<span class="off">${o}% OFF</span>`:''}</span>
+  <span class="name">${esc(p.t)}</span><span class="code">Cód. ${esc(p.c)}</span></div></button>`;
+}
+function render(){
+  const r=list();
+  const gname=cat==='all'?null:(GROUPS.find(g=>g[0]===cat)||[])[1];
+  $('#title').textContent=q?`Resultados para “${q}”`:(gname||'Todo lo que tenemos en stock');
+  $('#count').textContent=`${r.length.toLocaleString('es-CL')} producto${r.length===1?'':'s'}`;
+  $('#grid').innerHTML=r.length?r.slice(0,shown).map(cardHTML).join(''):`<p class="empty">No encontramos “${esc(q)}”. Prueba con otra palabra o pregunta en el mesón.</p>`;
+  $('#more').hidden=r.length<=shown;
+  for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c.dataset.g===cat);
+}
+function chips(){
+  const n={};for(const p of ITEMS)n[p.g]=(n[p.g]||0)+1;
+  $('#cats').innerHTML=[['all','Todo',ITEMS.length],...GROUPS.filter(g=>n[g[0]]).map(g=>[g[0],g[1],n[g[0]]])]
+    .map(([k,l,c])=>`<button class="chip" data-g="${k}" aria-pressed="false">${esc(l)}<i>${c}</i></button>`).join('');
+}
+function detail(p){
+  cur=p;const o=pct(p);
+  const pics=(p.i.length?p.i:['']).slice(0,6);
+  const body=p.d?`<p>${esc(p.d)}${p.d.length>=690?'…':''}</p>`:(p.f.length?`<ul>${p.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:`<p>Pregunta por este producto en el mesón.</p>`);
+  $('#sheet').innerHTML=`<div class="x"><button id="close" aria-label="Cerrar">×</button></div>
+  <div class="det"><div><div class="gal" id="gal">${pics.map((id,i)=>`<img alt="${esc(p.t)} — foto ${i+1}" src="${esc(id?ML(id,'L'):img(p))}" data-fb="${esc(TH[p.id]||'')}">`).join('')}</div>
+   ${pics.length>1?`<div class="dots" id="dots">${pics.map((_,i)=>`<button aria-label="Foto ${i+1}" data-i="${i}" ${i?'':'aria-current="true"'}></button>`).join('')}</div>`:''}</div>
+  <div><div class="crumb">${esc(p.s)}</div><h2 id="ptitle">${esc(p.t)}</h2>
+   ${o?`<div class="old">${clp(p.o)}</div>`:''}<div class="big">${clp(p.p)}${o?`<span class="off">${o}% OFF</span>`:''}</div>
+   <div class="facts"><span>Código ${esc(p.c)}</span>${p.q?`<span>${p.q<=3?'Últimas '+p.q+' unidades':p.q+' disponibles'}</span>`:''}${p.e?'<span class="g">Envío gratis por Mercado Libre</span>':''}</div>
+   <div class="acts"><button class="btn store" id="buyStore">Comprar en el mesón</button>
+    <a class="btn ml" href="${esc(p.u)}" target="_blank" rel="noopener">Comprar en Mercado Libre ↗</a></div>
+   <p class="note">En el mesón pagas y te lo llevas hoy. En Mercado Libre lo recibes en tu casa.</p>
+   <div class="desc"><h3>${p.d?'Descripción':'Lo que tienes que saber'}</h3>${body}</div></div></div>`;
+  const gal=$('#gal'),dots=$('#dots');
+  for(const im of gal.querySelectorAll('img'))im.addEventListener('error',()=>{const fb=im.dataset.fb;if(!fb||!gal.isConnected)return;
+    gal.innerHTML=`<img alt="${esc(p.t)}" src="${esc(fb)}">`;if(dots)dots.remove()},{once:true});
+  if(dots){dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)gal.children[b.dataset.i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});
+   gal.addEventListener('scroll',()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);dots.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',i===j))},{passive:true})}
+  $('#buyStore').addEventListener('click',()=>ticket(p));
+  $('#close').addEventListener('click',close);
+  document.body.classList.add('open');document.documentElement.style.overflow='hidden';
+  $('#sheet').scrollTop=0;$('#close').focus();
+}
+function bars(code){
+  let x=0,r='';const s=('*'+code+'*').split('');
+  for(const ch of s){const v=ch.charCodeAt(0);for(let k=0;k<5;k++){const w=((v>>k)&1)?3:1.4;r+=`<rect x="${x}" width="${w}" height="56"/>`;x+=w+(((v>>(k+2))&1)?2.4:1.4)}}
+  return `<svg class="bars" viewBox="0 0 ${x} 56" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">${r}</svg>`;
+}
+function ticket(p){
+  $('#sheet').innerHTML=`<div class="x"><button id="close" aria-label="Cerrar">×</button></div>
+  <div style="padding:0 16px 26px"><div class="label"><header><span style="display:flex;align-items:center;gap:8px"><img src="logo.png" alt="" width="26" height="26" style="border-radius:50%;background:#fff">DELEX · MESÓN</span><small>Muestra esta pantalla</small></header>
+   <div class="lrow"><div class="lk">Código del producto</div><div class="lcode">${esc(p.c)}</div>${bars(p.c)}</div>
+   <div class="lrow"><div class="lk">Producto</div><div style="font-weight:700" id="ptitle">${esc(p.t)}</div></div>
+   <div class="lrow" style="display:flex;justify-content:space-between;align-items:end;gap:10px"><div><div class="lk">Precio</div><div class="big" style="font-size:34px">${clp(p.p)}</div></div><div class="lk" style="text-align:right">Ref. ML<br>${esc(p.id)}</div></div></div>
+   <p class="note" style="text-align:center;margin-top:14px">Acércate al mesón y muestra este código. Te lo entregamos al momento.</p>
+   <button class="back" id="backDet">Volver al producto</button></div>`;
+  $('#close').addEventListener('click',close);$('#backDet').addEventListener('click',()=>detail(p));
+}
+function close(){document.body.classList.remove('open');document.documentElement.style.overflow='';
+  if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+  if(cur){const c=document.querySelector(`.card[data-id="${cur.id}"]`);if(c)c.focus({preventScroll:true})}cur=null}
+function route(){const m=location.hash.match(/^#p-(MLC\d+)$/);const p=m&&ITEMS.find(x=>x.id===m[1]);if(p)detail(p);else if(cur)close()}
+
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const p=ITEMS.find(x=>x.id===c.dataset.id);if(p){detail(p);try{history.replaceState(null,'','#p-'+p.id)}catch(_){}}});
+$('#cats').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;cat=c.dataset.g;shown=48;render();try{localStorage.setItem('vd-cat',cat)}catch(_){}});
+let t;$('#q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{q=e.target.value.trim();if(q)cat='all';shown=48;render()},140)});
+$('#sort').addEventListener('change',e=>{sort=e.target.value;shown=48;render()});
+$('#more').addEventListener('click',()=>{shown+=48;render()});
+$('#scrim').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
+window.addEventListener('hashchange',route);
+
+(async()=>{
+  try{
+    const data=await (await fetch('products.json',{cache:'no-store'})).json();
+    GROUPS=data.groups;ITEMS=data.items.map(p=>({...p,_s:norm(p.t+' '+p.s+' '+p.c)}));
+    chips();render();route();
+    $('#foot').textContent=`${ITEMS.length} productos · Precios y stock según nuestras publicaciones en Mercado Libre al ${fmtDate(data.updated)}. Consulta tallas y colores en el mesón.`;
+    try{const th=await fetch('thumbs.json');if(th.ok){TH=await th.json();render()}}catch(_){}
+  }catch(e){$('#count').textContent='No pudimos cargar el catálogo. Recarga la página.'}
+})();
+}
+</script>
+</body>
+</html>
