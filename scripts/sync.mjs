@@ -1,6 +1,6 @@
 // Sincroniza el catálogo de la Vitrina Delex con la API oficial de Mercado Libre.
 // Lee las publicaciones activas con stock y escribe site/products.json.
-// Secretos (GitHub Actions): ML_CLIENT_ID, ML_CLIENT_SECRET, TOKEN_KEY.
+// Secretos (GitHub Actions): ML_CLIENT_ID, ML_CLIENT_SECRET (TOKEN_KEY opcional).
 // Primera vez: ejecutar el workflow a mano con el código de autorización (input "code").
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -13,12 +13,12 @@ const CACHE_FILE = "data/cache.json";
 const OUT_FILE = "site/products.json";
 const DESC_MAX_AGE_DAYS = 7;
 
-for (const [k, v] of Object.entries({ ML_CLIENT_ID, ML_CLIENT_SECRET, TOKEN_KEY })) {
+for (const [k, v] of Object.entries({ ML_CLIENT_ID, ML_CLIENT_SECRET })) {
   if (!v) { console.error(`Falta el secreto ${k}`); process.exit(1); }
 }
 
 // ---------- token cifrado en el repositorio ----------
-const key = crypto.createHash("sha256").update(TOKEN_KEY).digest();
+const key = crypto.createHash("sha256").update(TOKEN_KEY || `vitrina:${ML_CLIENT_SECRET}`).digest();
 function seal(obj) {
   const iv = crypto.randomBytes(12);
   const c = crypto.createCipheriv("aes-256-gcm", key, iv);
